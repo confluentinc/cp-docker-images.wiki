@@ -1,6 +1,4 @@
-
-
-Enabling SSL/TLS on a Cluster
+Introduction
 ====
 
 To enable encryption, you need to perform the following steps on each broker / logical client in the cluster:
