@@ -42,7 +42,7 @@ Introduction
 		keytool -keystore kafka.broker1.truststore.jks -alias CARoot -import -file snakeoil-ca-1.crt
 
 
-##1. Broker and client share the same CA
+## 1. Broker and client share the same CA
 
 ###Given
 
