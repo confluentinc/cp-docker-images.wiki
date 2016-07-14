@@ -1,6 +1,8 @@
 Introduction
 ===
 
+You can find an overview of the key steps for setting up SSL below along with the test cases we're currently testing for.  
+
 ###Notes
 - Keystore is where the component (broker, client) keeps their own private key and certificate.
 - Truststore contains the certificate for the trusted parties (i.e it will talk only to parties whose certs are in the truststore)
@@ -13,6 +15,8 @@ Introduction
 
 ## Generating the certs and keys
 
+The steps are summarized below, but please refer to the Kafka SSL keystore and trust store generator script for a more in-depth overview: https://github.com/confluentinc/confluent-platform-security-tools/blob/master/kafka-generate-ssl.sh
+
 1. Generate CA certs
 
 		openssl req -new -x509 -keyout snakeoil-ca-1.key -out snakeoil-ca-1.crt -days 365 -subj '/CN=ca1.test.confluent.io/OU=TEST/O=CONFLUENT/L=PaloAlto/S=Ca/C=US' -passin pass:confluent -passout pass:confluent
@@ -20,15 +24,19 @@ Introduction
 
 2. Generate Broker keys and certs
 
-	Generate keystore
+	a. Generate keystore
 
 		openssl req -new -x509 -keyout snakeoil-ca-1.key -out snakeoil-ca-1.crt -days 365 -subj '/CN=ca1.test.confluent.io/OU=TEST/O=CONFLUENT/L=PaloAlto/S=Ca/C=US' -passin pass:confluent -passout pass:confluent
 
-	Export the broker cert from the keystore
+	b. Export the broker cert from the keystore
 
 		keytool -keystore kafka.broker1.keystore.jks -alias broker1 -certreq -file broker1.crt
 
-	Sign the cert with CA cert
+	c. Make a certificate signing request to the keystore
+
+		keytool -keystore keystore/kafka.keystore.jks -alias localhost -certreq -file ca-cert.srl
+
+	d. Sign the cert with CA cert
 
 		openssl x509 -req -CA snakeoil-ca-1.crt -CAkey snakeoil-ca-1.key -in broker1.crt -out broker1-ca1-signed.crt -days 9999 -CAcreateserial -passin pass:confluent
 
@@ -62,7 +70,7 @@ Introduction
 
 
 
-###Case 1: CA based authentication
+###Case 1: CA-Based Authentication
 
 **Broker 1**
 
@@ -79,7 +87,7 @@ Introduction
 - Keystore : C1-private-key, C1-cert
 - Truststore: CA1-cert
 
-###Case 2: Cert based authentication
+###Case 2: Cert-Based Authentication
 
 **Broker 1**
 
@@ -97,7 +105,7 @@ Introduction
 - Truststore: B1-cert, B2-cert
 
 
-##2. Broker and client have different CA
+## 2. Broker and Client Have Different CAs
 
 ###Given
 
@@ -117,8 +125,7 @@ Introduction
 - C2: C2-private-key, C2-cert(signed by CA2)
 
 
-
-###Case 1: CA based authentication
+### Case 1: CA-Based Authentication
 
 **Broker 1**
 
@@ -135,7 +142,7 @@ Introduction
 - Keystore : C1-private-key, C1-cert
 - Truststore: CA1-cert
 
-###Case 2: Cert based authentication
+###Case 2: Cert-Based Authentication #1
 
 **Broker 1**
 
@@ -151,3 +158,30 @@ Introduction
 
 - Keystore : C1-private-key, C1-cert
 - Truststore: CA1-cert
+
+**Client 2**
+
+- Keystore : C1-private-key, C2-cert
+- Truststore: CA1-cert
+
+###Case 3: Cert-Based Authentication #2
+
+**Broker 1**
+
+- Keystore : B1-private-key, B1-cert
+- Truststore : CA1-cert, B2-cert
+
+**Broker 2**
+
+- Keystore : B2-private-key, B2-cert
+- Truststore : CA1-cert, B1-cert
+
+**Client 1**
+
+- Keystore : C1-private-key, C1-cert
+- Truststore: CA1-cert, B1-cert, B2-cert
+
+**Client 2**
+
+- Keystore : C1-private-key, C2-cert
+- Truststore: CA1-cert, B1-cert, B2-cert
