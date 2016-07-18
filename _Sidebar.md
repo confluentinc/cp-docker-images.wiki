@@ -1,6 +1,6 @@
 # Table of Contents
 
-* [Introduction](https://github.com/confluentinc/cp-docker-images/wiki/Introduction)
+* [Introduction](https://github.com/confluentinc/cp-docker-images/wiki)
 * [Getting Started](https://github.com/confluentinc/cp-docker-images/wiki/Getting-Started)
     - Tutorial: Running in Standalone Mode
     - Tutorial: Running on Multiple Remote Hosts and Clustering
