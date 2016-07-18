@@ -145,4 +145,3 @@ Much of this content was distilled from the following sources:
 - https://www.elastic.co/guide/en/shield/current/ssl-tls.html#ssl-tls
 - http://docs.confluent.io/3.0.0/kafka/ssl.html#configuring-kafka-brokers
 - https://github.com/confluentinc/confluent-platform-security-tools/blob/master/kafka-generate-ssl.sh
-- Internal expertise (p.s. thank you Alex Loddengaard)
