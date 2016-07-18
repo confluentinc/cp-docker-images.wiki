@@ -8,7 +8,8 @@
     - Overview (TODO)
     - [Tutorial: Enabling SSL/TLS on a Cluster](https://github.com/confluentinc/cp-docker-images/wiki/Enabling-SSL-TLS-on-a-cluster)
     - Securing Other Components (TODO)
-* [Overview of image structure / Extending the Images](https://github.com/confluentinc/cp-docker-images/wiki/Extending-Images)
+* [Overview of image structure](https://github.com/confluentinc/cp-docker-images/wiki/Overview-of-Project-Structure)
+    - [Extending the Images](https://github.com/confluentinc/cp-docker-images/wiki/Extending-Images)
 * W/ Different kinds of docker networks
     - Bridged (including caveats
     - host networking (including caveats)
