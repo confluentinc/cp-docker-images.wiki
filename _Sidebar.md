@@ -8,9 +8,7 @@
     - Overview (TODO)
     - [Tutorial: Enabling SSL/TLS on a Cluster](https://github.com/confluentinc/cp-docker-images/wiki/Enabling-SSL-TLS-on-a-cluster)
     - Securing Other Components (TODO)
-* [Overview of image structure / Extending the Images]([Tutorial: Enabling SSL/TLS on a Cluster](https://github.com/confluentinc/cp-docker-images/wiki/Extending-Images)
-    - You can extend the images to fit your build/deploy system.
-    - Using Oracle Java instead of OpenJDK
+* [Overview of image structure / Extending the Images](https://github.com/confluentinc/cp-docker-images/wiki/Extending-Images)
 * W/ Different kinds of docker networks
     - Bridged (including caveats
     - host networking (including caveats)
