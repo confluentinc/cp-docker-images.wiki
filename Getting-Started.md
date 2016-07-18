@@ -1,1 +1,1 @@
-# Getting Started with Confluent Platform on Docker
+# Getting Started with CP on Docker
