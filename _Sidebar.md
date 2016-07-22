@@ -18,3 +18,4 @@
 * Development
     - [SSL Test Cases](https://github.com/confluentinc/cp-docker-images/wiki/SSL-Test-Cases)
 * Important Caveats
+* [How to Contribute](https://github.com/confluentinc/cp-docker-images/wiki/How-to-Contribute)
