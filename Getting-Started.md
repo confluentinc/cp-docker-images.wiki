@@ -17,6 +17,7 @@
 ## Single node Kafka
 
 ###Using Docker client
+
 0. Install docker
 
 If you have Docker Toolbox you can skip this section.  
