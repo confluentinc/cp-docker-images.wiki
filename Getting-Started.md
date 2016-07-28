@@ -19,11 +19,14 @@
 ###Using Docker client
 0. Install docker
 
-Note that only Docker Toolbox is supported at this time.  If you have the newer Docker for Mac client you need to do the following:
+If you have Docker Toolbox you can skip this section.  
+If you have the newer Docker for Mac client you need to do the following:
+
 ```
 docker-machine start default
 eval $(docker-machine env default)
 ```
+
 The `default` is the name of the docker machine on your host.
 
  1. Run Zookeeper
