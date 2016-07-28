@@ -18,7 +18,7 @@
 
 ###Using Docker client
 
-0. Install docker
+1. Install docker
 
 If you have Docker Toolbox you can skip this section.  
 If you have the newer Docker for Mac client you need to do the following:
@@ -30,7 +30,7 @@ eval $(docker-machine env default)
 
 The `default` is the name of the docker machine on your host.
 
- 1. Run Zookeeper
+2. Run Zookeeper
 
 		docker run -d \
 			--net=host \
@@ -48,7 +48,7 @@ The `default` is the name of the docker machine on your host.
 		[2016-07-24 05:15:35,453] INFO binding to port 0.0.0.0/0.0.0.0:32181 (org.apache.zookeeper.server.NIOServerCnxnFactory)
 
 		
-2. Run Kafka
+3. Run Kafka
 
 		docker run -d \
 			--net=host \
@@ -73,7 +73,7 @@ The `default` is the name of the docker machine on your host.
 		[2016-07-15 23:31:00,350] INFO [Controller-1-to-broker-1-send-thread], Starting  (kafka.controller.RequestSendThread)
 		...
 				
-3. Test that the broker is working fine
+4. Test that the broker is working fine
 
 	i. Create a topic
 		
