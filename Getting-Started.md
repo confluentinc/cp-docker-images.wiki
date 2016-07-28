@@ -18,6 +18,7 @@
 
 ###Using Docker client
 0. Install docker
+
 Note that only Docker Toolbox is supported at this time.  If you have the newer Docker for Mac client you need to do the following:
 ```
 docker-machine start default
