@@ -99,11 +99,11 @@ To create a keystore and generate a broker certificate:
   
 	**Important**
 	
-	Extended Key Usage (NOT SUPPORTED BY KAFKA. See: https://confluent.zendesk.com/agent/tickets/214)
+	Extended Key Usage (NOT SUPPORTED BY KAFKA)
 	
 	The Extended Key Usage attribute in a certificate is used to indicate the purpose of the key. Extended Key Usage attribute is not supported by Kafka. By default keytool does not set this attribute in the certificate. If you are generating your certificates with another tool, please ensure that extended attributes are not set.
 
-####2. Creating a Certificate Signing Request
+#### 2. Creating a Certificate Signing Request
 
 A node’s certificate needs to be signed by a trusted CA for the certificate to be trusted. To get a certificate signed, you need to create a certificate signing request (CSR) and send it to your CA.
 
@@ -111,14 +111,14 @@ To create a CSR with Java Keytool, use the `keytool -certreq` command. You speci
 
 	keytool -certreq -alias broker01 -keystore broker01.keystore.jks -file broker01.csr -keyalg rsa 
 
-####3. Send the Signing Request
+#### 3. Send the Signing Request
 
 To get a signed certificate, send the generated CSR file to your CA. The CA will sign it and send you the signed version of the certificate.
 
 Note: If you are running your own CA, see [Signing CSRs for signing](https://www.elastic.co/guide/en/shield/current/certificate-authority.html#sign-csr).
  
 
-####4. Install the Signed Certificate
+#### 4. Install the Signed Certificate
 
 To install the signed certificate, use keytool -importcert to add it to the node’s keystore. You specify the same alias and keystore that you used when you created the node certificate. You will also need to add the CA certificate.
 
